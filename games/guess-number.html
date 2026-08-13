@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nexora - Guess the Number</title>
+
+    <link rel="stylesheet"
+          href="guess-number.css">
+
+</head>
+
+<body>
+
+    <main class="game-container">
+
+    <!-- HEADER -->
+    <header class="game-header">
+
+        <div>
+            <h1>🎯 Guess the Number</h1>
+            <p id="range-text">
+                I'm thinking of a number between
+                <strong>1 and 100</strong>.
+            </p>
+        </div>
+
+        <div class="xp-section">
+
+            <div id="xp-text">
+                Level 1 — 0 / 100 XP
+            </div>
+
+            <div id="xp-bar">
+                <div id="xp-progress"></div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- GAME CONTENT -->
+    <div class="game-layout">
+
+
+        <!-- GAME -->
+        <section class="game-panel">
+
+            <div class="difficulty-wrapper">
+
+                <label for="difficulty">
+                    Difficulty
+                </label>
+
+                <div class="difficulty-menu">
+
+    <button
+    type="button"
+    id="difficulty-toggle"
+    class="difficulty-toggle"
+>
+    <span class="difficulty-main">
+        🟡 Medium
+    </span>
+
+    <span class="difficulty-details">
+        1–100 · 8 attempts
+    </span>
+
+    <span class="difficulty-arrow">
+        ⌄
+    </span>
+</button>
+
+    <div
+        id="difficulty-options"
+        class="difficulty-options"
+    >
+
+        <button
+    type="button"
+    data-difficulty="easy"
+>
+    <span>🟢 Easy</span>
+    <small>1–50 · 10 attempts</small>
+</button>
+
+<button
+    type="button"
+    data-difficulty="medium"
+    class="selected"
+>
+    <span>🟡 Medium</span>
+    <small>1–100 · 8 attempts</small>
+</button>
+
+<button
+    type="button"
+    data-difficulty="hard"
+>
+    <span>🔴 Hard</span>
+    <small>1–500 · 7 attempts</small>
+</button>
+    </div>
+
+    <select id="difficulty" hidden>
+
+        <option value="easy">
+            Easy
+        </option>
+
+        <option value="medium" selected>
+            Medium
+        </option>
+
+        <option value="hard">
+            Hard
+        </option>
+
+    </select>
+
+</div>
+
+            </div>
+
+
+            <div class="guess-area">
+
+                <input
+                    type="number"
+                    id="guess-input"
+                    placeholder="Enter your guess..."
+                >
+
+                <button id="guess-btn">
+                    Guess
+                </button>
+
+            </div>
+
+
+            <div id="message" class="hint-box">
+                Make your first guess!
+            </div>
+
+
+            <div class="attempts-box">
+
+                <span>Attempts</span>
+
+                <strong>
+                    <span id="attempts">0</span>
+                    /
+                    <span id="max-attempts">8</span>
+                </strong>
+
+            </div>
+
+
+            <button id="restart-btn" class="restart-btn">
+                🔄 Restart
+            </button>
+
+        </section>
+
+
+
+        <!-- HISTORY -->
+        <section class="history-panel">
+
+            <div class="panel-title">
+
+                <span>📜</span>
+
+                <h2>Guess History</h2>
+
+            </div>
+
+            <div id="guess-list">
+
+                <p class="empty-history">
+                    Your guesses will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- STATS -->
+        <aside class="stats-panel">
+
+            <div class="panel-title">
+
+                <span>📊</span>
+
+                <h2>Game Info</h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>🎯 Range</span>
+
+                <strong id="stat-range">
+                    1 — 100
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>🔢 Attempts</span>
+
+                <strong id="stat-attempts">
+                    0 / 8
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>⭐ Potential XP</span>
+
+                <strong id="stat-xp">
+                    Up to 125 XP
+                </strong>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+    <script src="shared.js"></script>
+<script src="guess-number.js"></script>
+
+</body>
+
+</html>

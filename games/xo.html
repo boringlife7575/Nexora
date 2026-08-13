@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Nexora XO</title>
+
+    <link rel="stylesheet" href="xo.css">
+</head>
+
+
+<body>
+
+    <!-- ==========================
+         HEADER
+    =========================== -->
+
+    <header class="xo-header">
+
+        <div class="xo-logo">
+
+            <img
+                src="../images/nexora-logo.jpeg"
+                alt="Nexora"
+            >
+
+            <div>
+                <h1>Nexora XO</h1>
+                <span>Classic Tic Tac Toe</span>
+            </div>
+
+        </div>
+
+
+        <button
+            id="header-new-game"
+            class="header-button"
+            type="button"
+        >
+            New Game
+        </button>
+
+    </header>
+
+
+    <!-- ==========================
+         MAIN
+    =========================== -->
+
+    <main class="xo-container">
+
+
+        <!-- ==========================
+             SCORES
+        =========================== -->
+
+        <section class="game-info">
+
+            <div class="info-box">
+                <span class="info-label">X WINS</span>
+                <strong id="x-score" class="x-color">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span class="info-label">DRAWS</span>
+                <strong id="draw-score">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span class="info-label">O WINS</span>
+                <strong id="o-score" class="o-color">0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================
+             PERSONAL STATS
+        =========================== -->
+
+        <section class="personal-stats">
+
+            <div class="personal-stat">
+                <span>YOUR WINS</span>
+                <strong id="your-wins">0</strong>
+            </div>
+
+            <div class="personal-stat">
+                <span>YOUR LOSSES</span>
+                <strong id="your-losses">0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================
+             GAME CARD
+        =========================== -->
+
+        <section class="game-card">
+
+
+            <!-- GAME TOP -->
+
+            <div class="game-top">
+
+                <div>
+                    <span class="game-label">
+                        NEXORA XO
+                    </span>
+
+                    <h2>Tic Tac Toe</h2>
+                </div>
+
+                <div
+                    id="turn-badge"
+                    class="turn-badge x-turn"
+                >
+                    X'S TURN
+                </div>
+
+            </div>
+
+
+            <!-- ==========================
+                 GAME MODE
+            =========================== -->
+
+            <div class="game-options">
+
+                <div class="mode-buttons">
+
+                    <button
+                        id="two-player-btn"
+                        class="mode-button active"
+                        type="button"
+                    >
+                        2 Players
+                    </button>
+
+                    <button
+                        id="bot-btn"
+                        class="mode-button"
+                        type="button"
+                    >
+                        Play vs Bot
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="difficulty-box"
+                    class="difficulty-box"
+                >
+
+                    <label for="difficulty">
+                        Bot Difficulty
+                    </label>
+
+                    <select id="difficulty">
+
+                        <option value="easy">
+                            Easy
+                        </option>
+
+                        <option value="medium">
+                            Medium
+                        </option>
+
+                        <option value="hard">
+                            Hard
+                        </option>
+
+                        <option value="impossible">
+                            Impossible
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================
+                 BOARD
+            =========================== -->
+
+            <div class="board">
+
+                <button
+                    id="cell-0"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 1"
+                ></button>
+
+                <button
+                    id="cell-1"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 2"
+                ></button>
+
+                <button
+                    id="cell-2"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 3"
+                ></button>
+
+
+                <button
+                    id="cell-3"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 4"
+                ></button>
+
+                <button
+                    id="cell-4"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 5"
+                ></button>
+
+                <button
+                    id="cell-5"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 6"
+                ></button>
+
+
+                <button
+                    id="cell-6"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 7"
+                ></button>
+
+                <button
+                    id="cell-7"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 8"
+                ></button>
+
+                <button
+                    id="cell-8"
+                    class="cell"
+                    type="button"
+                    aria-label="Cell 9"
+                ></button>
+
+            </div>
+
+
+            <!-- ==========================
+                 STATUS
+            =========================== -->
+
+            <div
+                id="status"
+                class="status"
+            >
+                X'S TURN
+            </div>
+
+
+            <!-- ==========================
+                 NEW GAME
+            =========================== -->
+
+            <button
+                id="new-game"
+                class="new-game-button"
+                type="button"
+            >
+                New Game
+            </button>
+
+        </section>
+
+
+        <!-- ==========================
+             RULES
+        =========================== -->
+
+        <section class="rules-card">
+
+            <h3>How to play</h3>
+
+            <div class="rules">
+
+                <div class="rule">
+                    <span class="rule-icon x-icon">X</span>
+                    <p>Player X goes first.</p>
+                </div>
+
+                <div class="rule">
+                    <span class="rule-icon o-icon">O</span>
+                    <p>Take turns placing X and O.</p>
+                </div>
+
+                <div class="rule">
+                    <span class="rule-icon win-icon">✓</span>
+                    <p>Get three in a row to win.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="xo.js"></script>
+
+</body>
+
+</html>

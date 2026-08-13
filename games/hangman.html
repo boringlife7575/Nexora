@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora | Hangman</title>
+<style>
+  :root{
+    --bg: #11152b;
+    --bg-alt: #161b38;
+    --accent: #7d5cff;
+    --accent2: #6b5cff;
+    --accent-blue: #5c8bff;
+    --glass: rgba(255,255,255,0.06);
+    --glass-strong: rgba(255,255,255,0.09);
+    --border: rgba(255,255,255,0.1);
+    --text: #ffffff;
+    --text-muted: #aeb8d4;
+    --danger: #ff5c7d;
+    --success: #4ade80;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(125,92,255,0.18), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(92,139,255,0.15), transparent 45%),
+      var(--bg);
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    color: var(--text);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 24px 16px 60px;
+  }
+
+  /* Header */
+  header{
+    width:100%;
+    max-width:1000px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 14px 22px;
+    margin-bottom: 28px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 30px rgba(125,92,255,0.08);
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:1.3rem;
+    letter-spacing:0.5px;
+  }
+
+  .logo-mark{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+    box-shadow: 0 0 18px rgba(125,92,255,0.6);
+  }
+
+  .logo span.brand{
+    background: linear-gradient(90deg, #fff, var(--accent-blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .tagline{
+    color: var(--text-muted);
+    font-size:0.85rem;
+  }
+
+  /* Main layout */
+  .game-wrap{
+    width:100%;
+    max-width:1000px;
+    display:grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 22px;
+  }
+
+  @media (max-width: 760px){
+    .game-wrap{ grid-template-columns: 1fr; }
+  }
+
+  .panel{
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(16px);
+    padding: 22px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  }
+
+  .panel h2{
+    margin:0 0 14px;
+    font-size:1rem;
+    text-transform: uppercase;
+    letter-spacing:1.2px;
+    color: var(--text-muted);
+    font-weight:600;
+  }
+
+  /* Hangman drawing */
+  .draw-area{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 10px 0 6px;
+  }
+
+  #hangmanCanvas{
+    filter: drop-shadow(0 0 12px rgba(125,92,255,0.35));
+  }
+
+  .stats-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top: 10px;
+    font-size:0.85rem;
+    color: var(--text-muted);
+  }
+
+  .stats-row b{ color: var(--text); }
+
+  .lives-bar{
+    display:flex;
+    gap:6px;
+    margin-top:10px;
+  }
+
+  .heart{
+    width:16px;
+    height:16px;
+    border-radius:4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    box-shadow: 0 0 8px rgba(125,92,255,0.5);
+    transition: all 0.3s ease;
+  }
+
+  .heart.lost{
+    background: rgba(255,255,255,0.08);
+    box-shadow:none;
+    transform: scale(0.8);
+  }
+
+  /* Word display */
+  .word-display{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin: 22px 0 26px;
+  }
+
+  .letter-box{
+    width:42px;
+    height:52px;
+    border-bottom: 3px solid var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    font-weight:700;
+    text-transform:uppercase;
+    animation: pop 0.25s ease;
+  }
+
+  @keyframes pop{
+    from{ transform: scale(0.5); opacity:0; }
+    to{ transform: scale(1); opacity:1; }
+  }
+
+  .hint{
+    text-align:center;
+    color: var(--text-muted);
+    font-size:0.9rem;
+    margin-bottom: 18px;
+  }
+
+  .hint b{ color: var(--accent-blue); }
+
+  /* Keyboard */
+  .keyboard{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+  }
+
+  .key{
+    width:38px;
+    height:44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+  }
+
+  .key:hover:not(:disabled){
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    box-shadow: 0 0 14px rgba(125,92,255,0.6);
+    transform: translateY(-2px);
+  }
+
+  .key:disabled{
+    cursor:not-allowed;
+    opacity:0.35;
+  }
+
+  .key.correct{
+    background: linear-gradient(135deg, #2fae6a, #4ade80);
+    border-color: transparent;
+  }
+
+  .key.wrong{
+    background: linear-gradient(135deg, #c2415f, var(--danger));
+    border-color: transparent;
+  }
+
+  /* Controls */
+  .controls{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    padding: 11px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+
+  .btn-primary{
+    background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(125,92,255,0.45);
+  }
+
+  select.btn{
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    cursor:pointer;
+    background-color: #1c2144;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0L5 6L10 0Z' fill='%23aeb8d4'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 34px;
+    border-radius: 14px;
+    color: var(--text);
+  }
+
+  select.btn option{
+    background-color: #1c2144;
+    color: var(--text);
+  }
+
+  /* Modal / overlay */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background: rgba(10,12,25,0.65);
+    backdrop-filter: blur(6px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+  }
+
+  .overlay.active{ display:flex; }
+
+  .modal{
+    background: linear-gradient(160deg, rgba(30,25,60,0.9), rgba(17,21,43,0.95));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 34px 36px;
+    text-align:center;
+    max-width: 340px;
+    box-shadow: 0 0 60px rgba(125,92,255,0.35);
+    animation: pop 0.3s ease;
+  }
+
+  .modal .icon{
+    font-size:2.6rem;
+    margin-bottom: 10px;
+  }
+
+  .modal h3{
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+  }
+
+  .modal p{
+    color: var(--text-muted);
+    margin-bottom: 22px;
+    font-size:0.9rem;
+  }
+
+  .modal p span{
+    color: var(--text);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+
+  footer{
+    margin-top: 30px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">🎮</div>
+    <div><span class="brand">NEXORA</span></div>
+  </div>
+  <div class="tagline">Hangman Arena</div>
+</header>
+
+<div class="game-wrap">
+
+  <!-- Left panel: drawing + stats -->
+  <div class="panel">
+    <h2>Status</h2>
+    <div class="draw-area">
+      <canvas id="hangmanCanvas" width="220" height="220"></canvas>
+    </div>
+    <div class="lives-bar" id="livesBar"></div>
+    <div class="stats-row">
+      <div>Wins: <b id="winCount">0</b></div>
+      <div>Losses: <b id="lossCount">0</b></div>
+    </div>
+    <div class="controls">
+      <select id="categorySelect" class="btn">
+        <option value="all">All Categories</option>
+        <option value="gaming">Gaming</option>
+        <option value="scifi">Sci-Fi</option>
+        <option value="animals">Animals</option>
+        <option value="tech">Tech</option>
+      </select>
+      <select id="difficultySelect" class="btn">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button class="btn btn-primary" id="newGameBtn">New Game</button>
+    </div>
+  </div>
+
+  <!-- Right panel: word + keyboard -->
+  <div class="panel">
+    <h2>Guess The Word</h2>
+    <div class="hint">Category: <b id="categoryLabel">—</b></div>
+    <div class="word-display" id="wordDisplay"></div>
+    <div class="keyboard" id="keyboard"></div>
+  </div>
+
+</div>
+
+<footer>Nexora Gaming Dashboard &middot; Hangman Module</footer>
+
+<!-- Result overlay -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="icon" id="modalIcon">🏆</div>
+    <h3 id="modalTitle">You Win!</h3>
+    <p id="modalText">The word was <span id="modalWord"></span></p>
+    <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+  </div>
+</div>
+
+<script>
+(function(){
+
+  const WORDS = {
+    gaming: {
+      easy:   ["BOSS","LOOT","QUEST","SAVE","LEVEL","COMBO","GRIND","NOOB"],
+      medium: ["JOYSTICK","RESPAWN","LEVELUP","AVATAR","ARCADE","CONSOLE","STREAMER"],
+      hard:   ["CHECKPOINT","MULTIPLAYER","ACHIEVEMENT","LEADERBOARD","SPEEDRUN"]
+    },
+    scifi: {
+      easy:   ["ALIEN","ROBOT","LASER","ORBIT","CLONE","WARP","MARS"],
+      medium: ["ANDROID","STARSHIP","CYBORG","GALAXY","HOLOGRAM","ASTEROID"],
+      hard:   ["WORMHOLE","QUANTUM","INTERSTELLAR","TERRAFORM","SINGULARITY"]
+    },
+    animals: {
+      easy:   ["LION","BEAR","WOLF","SEAL","DUCK","FROG","GOAT"],
+      medium: ["PANTHER","DOLPHIN","FALCON","OCTOPUS","CHEETAH","PENGUIN"],
+      hard:   ["SCORPION","GORILLA","RHINOCEROS","CHIMPANZEE","ARMADILLO"]
+    },
+    tech: {
+      easy:   ["CODE","BYTE","CHIP","WIFI","APP","LINK","DATA"],
+      medium: ["KEYBOARD","FIREWALL","SERVER","BROWSER","SOFTWARE","NETWORK"],
+      hard:   ["ALGORITHM","BLUETOOTH","PROCESSOR","DATABASE","INTERFACE"]
+    }
+  };
+
+  const MAX_LIVES = 6;
+
+  let currentWord = "";
+  let currentCategory = "";
+  let guessed = new Set();
+  let wrongCount = 0;
+  let wins = 0, losses = 0;
+  let gameOver = false;
+
+  const wordDisplay = document.getElementById('wordDisplay');
+  const keyboard = document.getElementById('keyboard');
+  const livesBar = document.getElementById('livesBar');
+  const categoryLabel = document.getElementById('categoryLabel');
+  const categorySelect = document.getElementById('categorySelect');
+  const difficultySelect = document.getElementById('difficultySelect');
+  const winCountEl = document.getElementById('winCount');
+  const lossCountEl = document.getElementById('lossCount');
+  const overlay = document.getElementById('overlay');
+  const modalIcon = document.getElementById('modalIcon');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalText = document.getElementById('modalText');
+  const modalWord = document.getElementById('modalWord');
+  const canvas = document.getElementById('hangmanCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function pickWord(){
+    let cat = categorySelect.value;
+    if(cat === 'all'){
+      const keys = Object.keys(WORDS);
+      cat = keys[Math.floor(Math.random()*keys.length)];
+    }
+    const difficulty = difficultySelect.value;
+    const list = WORDS[cat][difficulty];
+    const word = list[Math.floor(Math.random()*list.length)];
+    currentCategory = cat;
+    return word;
+  }
+
+  function buildLivesBar(){
+    livesBar.innerHTML = "";
+    for(let i=0;i<MAX_LIVES;i++){
+      const d = document.createElement('div');
+      d.className = 'heart';
+      livesBar.appendChild(d);
+    }
+  }
+
+  function updateLivesBar(){
+    const hearts = livesBar.children;
+    for(let i=0;i<hearts.length;i++){
+      if(i < MAX_LIVES - wrongCount){
+        hearts[i].classList.remove('lost');
+      } else {
+        hearts[i].classList.add('lost');
+      }
+    }
+  }
+
+  function buildKeyboard(){
+    keyboard.innerHTML = "";
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    letters.forEach(letter => {
+      const btn = document.createElement('button');
+      btn.className = 'key';
+      btn.textContent = letter;
+      btn.addEventListener('click', () => handleGuess(letter, btn));
+      keyboard.appendChild(btn);
+    });
+  }
+
+  function renderWord(){
+    wordDisplay.innerHTML = "";
+    currentWord.split("").forEach(letter => {
+      const box = document.createElement('div');
+      box.className = 'letter-box';
+      box.textContent = guessed.has(letter) ? letter : "";
+      wordDisplay.appendChild(box);
+    });
+  }
+
+  function handleGuess(letter, btn){
+    if(gameOver || guessed.has(letter)) return;
+    guessed.add(letter);
+
+    if(currentWord.includes(letter)){
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      wrongCount++;
+      updateLivesBar();
+      drawHangman(wrongCount);
+    }
+    btn.disabled = true;
+
+    renderWord();
+    checkGameEnd();
+  }
+
+  function checkGameEnd(){
+    const wordComplete = currentWord.split("").every(l => guessed.has(l));
+    if(wordComplete){
+      gameOver = true;
+      wins++;
+      winCountEl.textContent = wins;
+      showModal(true);
+    } else if(wrongCount >= MAX_LIVES){
+      gameOver = true;
+      losses++;
+      lossCountEl.textContent = losses;
+      showModal(false);
+    }
+  }
+
+  function showModal(won){
+    overlay.classList.add('active');
+    if(won){
+      modalIcon.textContent = "🏆";
+      modalTitle.textContent = "You Win!";
+      modalText.innerHTML = 'The word was <span>' + currentWord + '</span>';
+    } else {
+      modalIcon.textContent = "💀";
+      modalTitle.textContent = "Game Over";
+      modalText.innerHTML = 'The word was <span>' + currentWord + '</span>';
+    }
+  }
+
+  function hideModal(){
+    overlay.classList.remove('active');
+  }
+
+  // Hangman drawing using canvas, styled with theme colors
+  const accent = '#7d5cff';
+  const accentBlue = '#5c8bff';
+  const muted = 'rgba(255,255,255,0.25)';
+
+  function clearCanvas(){
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+  }
+
+  function drawBase(){
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    // base
+    ctx.moveTo(20, 200); ctx.lineTo(120, 200);
+    // pole
+    ctx.moveTo(50, 200); ctx.lineTo(50, 20);
+    // top beam
+    ctx.moveTo(50, 20); ctx.lineTo(150, 20);
+    // support
+    ctx.moveTo(50, 50); ctx.lineTo(80, 20);
+    ctx.stroke();
+  }
+
+  const parts = [
+    // rope
+    (c)=>{ c.beginPath(); c.moveTo(150,20); c.lineTo(150,45); c.stroke(); },
+    // head
+    (c)=>{ c.beginPath(); c.arc(150,65,20,0,Math.PI*2); c.stroke(); },
+    // body
+    (c)=>{ c.beginPath(); c.moveTo(150,85); c.lineTo(150,140); c.stroke(); },
+    // arms
+    (c)=>{
+      c.beginPath();
+      c.moveTo(150,100); c.lineTo(120,120);
+      c.moveTo(150,100); c.lineTo(180,120);
+      c.stroke();
+    },
+    // legs
+    (c)=>{
+      c.beginPath();
+      c.moveTo(150,140); c.lineTo(125,180);
+      c.moveTo(150,140); c.lineTo(175,180);
+      c.stroke();
+    },
+    // face (X eyes, when fully lost)
+    (c)=>{
+      c.strokeStyle = '#ff5c7d';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(142,58); c.lineTo(148,64);
+      c.moveTo(148,58); c.lineTo(142,64);
+      c.moveTo(152,58); c.lineTo(158,64);
+      c.moveTo(158,58); c.lineTo(152,64);
+      c.stroke();
+    }
+  ];
+
+  function drawHangman(step){
+    clearCanvas();
+    drawBase();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 5;
+    ctx.shadowColor = accentBlue;
+    ctx.shadowBlur = 8;
+    for(let i=0;i<step && i<parts.length;i++){
+      parts[i](ctx);
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  function newGame(){
+    gameOver = false;
+    wrongCount = 0;
+    guessed = new Set();
+    currentWord = pickWord();
+    categoryLabel.textContent = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
+    buildLivesBar();
+    updateLivesBar();
+    buildKeyboard();
+    renderWord();
+    clearCanvas();
+    drawBase();
+    hideModal();
+  }
+
+  document.getElementById('newGameBtn').addEventListener('click', newGame);
+  document.getElementById('playAgainBtn').addEventListener('click', newGame);
+  categorySelect.addEventListener('change', newGame);
+  difficultySelect.addEventListener('change', newGame);
+
+  document.addEventListener('keydown', (e) => {
+    const letter = e.key.toUpperCase();
+    if(letter.length === 1 && letter >= 'A' && letter <= 'Z'){
+      const btn = Array.from(keyboard.children).find(b => b.textContent === letter);
+      if(btn && !btn.disabled) handleGuess(letter, btn);
+    }
+  });
+
+  newGame();
+})();
+</script>
+
+</body>
+</html>

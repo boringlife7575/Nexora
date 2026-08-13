@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Nexora Mahjong</title>
+
+    <link
+        rel="stylesheet"
+        href="vita.css"
+    >
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <img
+            src="../images/nexora-logo.jpeg"
+            alt="Nexora"
+            class="nexora-logo"
+        >
+
+        <div class="brand-text">
+            <strong>Nexora</strong>
+            <span>Mahjong</span>
+        </div>
+
+    </div>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        Playing
+    </div>
+
+</header>
+
+
+<main class="main-content">
+
+    <!-- =====================================================
+         DIFFICULTY
+    ====================================================== -->
+
+    <section class="glass-panel difficulty-panel">
+
+        <div class="difficulty-info">
+
+            <span class="label">
+                Difficulty
+            </span>
+
+            <strong id="difficultyName">
+                Easy
+            </strong>
+
+            <small id="difficultyDescription">
+                Relaxed board with fewer layers.
+            </small>
+
+        </div>
+
+
+        <div class="difficulty-buttons">
+
+            <button
+                type="button"
+                class="difficulty-button active"
+                data-level="easy"
+            >
+                Easy
+            </button>
+
+            <button
+                type="button"
+                class="difficulty-button"
+                data-level="medium"
+            >
+                Medium
+            </button>
+
+            <button
+                type="button"
+                class="difficulty-button"
+                data-level="hard"
+            >
+                Hard
+            </button>
+
+            <button
+                type="button"
+                class="difficulty-button"
+                data-level="impossible"
+            >
+                Impossible
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GAME
+    ====================================================== -->
+
+    <section class="glass-panel game-panel">
+
+        <div class="game-heading">
+
+            <div>
+                <h1>Mahjong</h1>
+
+                <p>
+                    Match identical free tiles
+                    and clear the board.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- HOLDING TRAY -->
+
+        <div class="tray-section">
+
+            <div class="tray-heading">
+
+                <div>
+                    <span class="label">
+                        Holding Tray
+                    </span>
+
+                    <small>
+                        4 slots
+                    </small>
+                </div>
+
+                <strong id="trayCount">
+                    0 / 4
+                </strong>
+
+            </div>
+
+
+            <div
+                id="tray"
+                class="tray"
+            ></div>
+
+        </div>
+
+
+        <!-- BOARD -->
+
+        <div
+            id="game"
+            class="game-board"
+        ></div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button
+                type="button"
+                id="newGameBtn"
+                class="primary-button"
+            >
+                New Game
+            </button>
+
+            <button
+                type="button"
+                id="undoBtn"
+                class="secondary-button"
+            >
+                Undo
+                <span id="undoUses">(1)</span>
+            </button>
+
+            <button
+                type="button"
+                id="hintBtn"
+                class="secondary-button"
+            >
+                Hint
+                <span id="hintUses">(1)</span>
+            </button>
+
+            <button
+                type="button"
+                id="shuffleBtn"
+                class="secondary-button"
+            >
+                Shuffle
+                <span id="shuffleUses">(1)</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CURRENT ROUND STATS
+    ====================================================== -->
+
+    <section class="glass-panel stats-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="label">
+                    Current Round
+                </span>
+
+                <small>
+                    Live performance
+                </small>
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+            <div
+                class="stat-card"
+                id="scoreStat"
+            >
+                <span>Score</span>
+                <strong id="score">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="pairsStat"
+            >
+                <span>Pairs</span>
+                <strong id="pairs">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="comboStat"
+            >
+                <span>Combo</span>
+                <strong id="combo">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="timeStat"
+            >
+                <span>Time</span>
+                <strong id="currentTime">00:00</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="remainingStat"
+            >
+                <span>Remaining</span>
+                <strong id="remaining">0</strong>
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Difficulty
+                </span>
+
+                <strong id="difficultyStatValue">
+                    Easy
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         LIFETIME STATS
+    ====================================================== -->
+
+    <section class="glass-panel stats-panel lifetime-panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="label">
+                    Lifetime Statistics
+                </span>
+
+                <small>
+                    Saved automatically
+                </small>
+            </div>
+
+        </div>
+
+
+        <div class="stats-grid lifetime-grid">
+
+            <div
+                class="stat-card"
+                id="totalWinsStat"
+            >
+                <span>Total Wins</span>
+                <strong id="totalWins">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="totalPairsStat"
+            >
+                <span>Total Pairs</span>
+                <strong id="totalPairs">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="bestScoreStat"
+            >
+                <span>Best Score</span>
+                <strong id="bestScore">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="bestComboStat"
+            >
+                <span>Best Combo</span>
+                <strong id="bestCombo">0</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="bestTimeStat"
+            >
+                <span>Best Time</span>
+                <strong id="bestTime">--:--</strong>
+            </div>
+
+
+            <div
+                class="stat-card"
+                id="roundsPlayedStat"
+            >
+                <span>Rounds Played</span>
+                <strong id="roundsPlayed">0</strong>
+            </div>
+
+        </div>
+
+
+        <h3 class="stats-subtitle">
+            Wins By Difficulty
+        </h3>
+
+
+        <div class="difficulty-stats">
+
+            <div class="difficulty-stat easy">
+
+                <span>
+                    Easy Wins
+                </span>
+
+                <strong id="easyWins">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="difficulty-stat medium">
+
+                <span>
+                    Medium Wins
+                </span>
+
+                <strong id="mediumWins">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="difficulty-stat hard">
+
+                <span>
+                    Hard Wins
+                </span>
+
+                <strong id="hardWins">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="difficulty-stat impossible">
+
+                <span>
+                    Impossible Wins
+                </span>
+
+                <strong id="impossibleWins">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <h3 class="stats-subtitle">
+            Best Score By Difficulty
+        </h3>
+
+
+        <div class="difficulty-stats">
+
+            <div class="difficulty-stat">
+                <span>Easy</span>
+                <strong id="easyBestScore">0</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Medium</span>
+                <strong id="mediumBestScore">0</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Hard</span>
+                <strong id="hardBestScore">0</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Impossible</span>
+                <strong id="impossibleBestScore">0</strong>
+            </div>
+
+        </div>
+
+
+        <h3 class="stats-subtitle">
+            Best Time By Difficulty
+        </h3>
+
+
+        <div class="difficulty-stats">
+
+            <div class="difficulty-stat">
+                <span>Easy</span>
+                <strong id="easyBestTime">--:--</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Medium</span>
+                <strong id="mediumBestTime">--:--</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Hard</span>
+                <strong id="hardBestTime">--:--</strong>
+            </div>
+
+            <div class="difficulty-stat">
+                <span>Impossible</span>
+                <strong id="impossibleBestTime">--:--</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     MESSAGE
+====================================================== -->
+
+<div
+    id="gameMessage"
+    class="message hidden"
+>
+
+    <div class="message-box">
+
+        <div
+            id="resultIcon"
+            class="result-icon"
+        >
+            !
+        </div>
+
+        <h2 id="messageTitle">
+            Tray Full
+        </h2>
+
+        <p id="messageText"></p>
+
+        <div class="message-actions">
+
+            <button
+                type="button"
+                id="messageUndoBtn"
+                class="primary-button"
+            >
+                Undo Move
+                <span id="messageUndoUses">
+                    (1)
+                </span>
+            </button>
+
+
+            <button
+                type="button"
+                id="messageCloseBtn"
+                class="secondary-button"
+            >
+                Continue
+            </button>
+
+
+            <button
+                type="button"
+                id="playAgainBtn"
+                class="danger-button"
+            >
+                New Round
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="vita.js"></script>
+
+</body>
+</html>

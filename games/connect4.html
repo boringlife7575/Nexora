@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Nexora - Connect 4</title>
+
+    <link
+        rel="stylesheet"
+        href="connect4.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <main class="game-container">
+
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="game-header">
+
+            <div>
+
+                <h1>🔴 Connect 4</h1>
+
+                <p>
+                    Connect four pieces in a row
+                    to win.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= GAME LAYOUT ================= -->
+
+        <section class="game-layout">
+
+
+            <!-- ================= GAME ================= -->
+
+            <div class="game-panel">
+
+
+                <!-- GAME STATUS -->
+
+                <div class="game-status">
+
+                    <span id="turn-piece">
+                        🔴
+                    </span>
+
+                    <span id="game-message">
+                        Red's turn
+                    </span>
+
+                </div>
+
+
+                <!-- GAME MODES -->
+
+                <div class="game-modes">
+
+                    <button
+                        id="local-mode-btn"
+                        class="mode-btn active"
+                    >
+                        👥 2 Players
+                    </button>
+
+                    <button
+                        id="bot-mode-btn"
+                        class="mode-btn"
+                    >
+                        🤖 vs Bot
+                    </button>
+
+                    <button
+                        id="online-mode-btn"
+                        class="mode-btn"
+                    >
+                        🌐 Online
+                    </button>
+
+                </div>
+
+
+                <!-- CONNECT 4 BOARD -->
+
+                <div
+                    id="connect4-board"
+                    class="connect4-board"
+                ></div>
+
+
+                <!-- RESTART -->
+
+                <div class="game-actions">
+
+    <button
+        id="restart-btn"
+        class="restart-btn"
+    >
+        🔄 Restart
+    </button>
+
+    <button
+        id="leave-game-btn"
+        class="leave-game-btn"
+        style="display: none;"
+    >
+        🚪 Leave Game
+    </button>
+
+</div>
+
+
+            </div>
+
+
+            <!-- ================= GAME INFO ================= -->
+
+            <aside class="stats-panel">
+
+
+                <div class="panel-title">
+
+                    <span>📊</span>
+
+                    <h2>Game Info</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Mode</span>
+
+                    <strong id="game-mode">
+                        Local 2 Player
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Red Wins</span>
+
+                    <strong id="red-wins">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Yellow Wins</span>
+
+                    <strong id="yellow-wins">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Draws</span>
+
+                    <strong id="draws">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </aside>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================================================== -->
+    <!-- ONLINE GAME MODAL -->
+    <!-- ================================================== -->
+
+    <div
+        id="online-modal"
+        class="difficulty-modal"
+    >
+
+
+        <div class="difficulty-box">
+
+
+            <h2>🌐 Online 2 Player</h2>
+
+            <p>
+                Create a game or join one with a game code.
+            </p>
+
+
+            <!-- MAIN ONLINE MENU -->
+
+            <div id="online-main-menu">
+
+                <div class="difficulty-options">
+
+
+                    <button
+                        id="create-game-btn"
+                        class="difficulty-btn create-game-btn"
+                    >
+                        🎮 Create Game
+                    </button>
+
+
+                    <button
+                        id="join-game-btn"
+                        class="difficulty-btn join-game-btn"
+                    >
+                        🔗 Join Game
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME CREATED -->
+
+<div id="game-code-area"></div>
+
+<button
+    id="revoke-game-btn"
+    class="revoke-game-btn"
+    style="display: none;"
+>
+    ❌ Revoke Game
+</button>
+
+<button
+    id="close-online"
+    class="close-difficulty"
+>
+    Cancel
+</button>
+
+
+            <!-- JOIN GAME -->
+
+            <div
+                id="join-game-area"
+                style="display: none;"
+            >
+
+
+                <div class="join-game-header">
+
+
+                    <span class="join-game-icon">
+                        🔗
+                    </span>
+
+
+                    <div>
+
+                        <h3>
+                            Join a Game
+                        </h3>
+
+                        <p>
+                            Enter the 5-character code
+                            from your friend.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <input
+                    id="game-code-input"
+                    type="text"
+                    maxlength="5"
+                    placeholder="ABCDE"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="join-game-confirm"
+                    class="join-confirm-btn"
+                >
+                    🔗 Join Game
+                </button>
+
+
+            </div>
+
+</div>
+
+</div>
+
+
+    <!-- ================================================== -->
+    <!-- BOT DIFFICULTY MODAL -->
+    <!-- ================================================== -->
+
+    <div
+        id="difficulty-modal"
+        class="difficulty-modal"
+    >
+
+
+        <div class="difficulty-box">
+
+
+            <h2>🤖 Choose Bot Difficulty</h2>
+
+            <p>
+                How challenging should the bot be?
+            </p>
+
+
+            <div class="difficulty-options">
+
+
+                <button
+                    class="difficulty-btn easy"
+                    data-difficulty="easy"
+                >
+                    🟢 Easy
+                </button>
+
+
+                <button
+                    class="difficulty-btn medium"
+                    data-difficulty="medium"
+                >
+                    🟡 Medium
+                </button>
+
+
+                <button
+                    class="difficulty-btn hard"
+                    data-difficulty="hard"
+                >
+                    🔴 Hard
+                </button>
+
+
+                <button
+                    class="difficulty-btn impossible"
+                    data-difficulty="impossible"
+                >
+                    💀 Impossible
+                </button>
+
+
+            </div>
+
+
+            <button
+                id="close-difficulty"
+                class="close-difficulty"
+            >
+                Cancel
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+    <!-- RESTART REQUEST MODAL -->
+
+<div
+    id="restart-request-modal"
+    class="difficulty-modal"
+>
+
+    <div class="difficulty-box">
+
+        <h2>🔄 Restart Game?</h2>
+
+        <p>
+            Your opponent wants to restart the game.
+        </p>
+
+        <div class="difficulty-options">
+
+            <button
+                id="accept-restart-btn"
+                class="difficulty-btn"
+            >
+                ✅ Accept
+            </button>
+
+            <button
+                id="decline-restart-btn"
+                class="difficulty-btn"
+            >
+                ❌ Decline
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+<script src="shared.js"></script>
+    <script src="connect4.js"></script>
+
+
+</body>
+
+</html>

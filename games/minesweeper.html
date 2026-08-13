@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexora Minesweeper</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+</head>
+
+<div id="result-modal" class="result-modal">
+
+    <div class="result-box">
+
+        <h2 id="result-title"></h2>
+
+        <p id="result-message"></p>
+
+        <button id="play-again">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+
+<div id="game-notification">
+    <div id="notification-icon">⚠️</div>
+
+    <div>
+        <strong id="notification-title">Notice</strong>
+        <p id="notification-message"></p>
+    </div>
+</div>
+
+<body>
+
+
+<header class="mine-header">
+
+    <div class="mine-logo">
+
+        <img src="https://i.ibb.co/FLMBTFrf/file-00000000381481f48024a9113c88017f.png">
+
+        <h1>Nexora Minesweeper</h1>
+
+    </div>
+
+
+</header>
+
+
+
+<section class="game-panel">
+
+
+    <div class="info-box">
+
+    🚩 Flags:
+    <span id="mine-count">0</span>
+
+</div>
+
+    <button id="restart-btn">
+    🙂
+</button>
+
+    <div class="info-box">
+
+        ⏱️ Time:
+        <span id="timer">0</span>
+
+    </div>
+
+
+</section>
+
+
+
+
+<div class="controls">
+
+    <label for="difficulty">Difficulty:</label>
+
+<select id="difficulty">
+
+    <option value="beginner">
+        🟢 Beginner
+    </option>
+
+    <option value="intermediate">
+        🟡 Intermediate
+    </option>
+
+    <option value="expert">
+        🔴 Expert
+    </option>
+
+</select>
+
+<button id="flag-mode">
+    🚩 Flag Mode
+</button>
+
+<button id="ai-hint">
+    💡 AI Hint (<span id="ai-count">5</span>)
+</button>
+
+</div>
+
+
+
+
+<div class="board" id="board">
+
+</div>
+
+
+<section class="xp-section">
+
+    <div class="xp-header">
+
+        <div>
+            <p>Player Level</p>
+            <h2 id="player-level">Level 2</h2>
+        </div>
+
+        <div>
+            <strong id="player-xp">70 XP</strong>
+        </div>
+
+    </div>
+
+    <div class="xp-bar">
+
+        <div
+            id="xp-progress"
+            class="xp-progress"
+        ></div>
+
+    </div>
+
+    <p id="xp-needed">
+        70 / 200 XP
+    </p>
+
+</section>
+
+
+<section class="statistics">
+
+
+<h2>
+    Game Statistics
+</h2>
+
+
+<div class="stats-grid">
+
+
+<div>
+
+<h3 id="games-played">
+0
+</h3>
+
+<p>
+Games Played
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3 id="wins">
+0
+</h3>
+
+<p>
+Wins
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3 id="best-time">
+--</h3>
+
+<p>
+Best Time
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3 id="accuracy">
+0%
+</h3>
+
+<p>
+Accuracy
+</p>
+
+</div>
+
+<div>
+
+    <h3 id="losses">
+        0
+    </h3>
+
+    <p>
+        Losses
+    </p>
+
+</div>
+
+<div>
+
+    <h3 id="tiles-revealed">
+        0
+    </h3>
+
+    <p>
+        Tiles Revealed
+    </p>
+
+</div>
+
+<div>
+
+    <h3 id="hints-used">
+        0
+    </h3>
+
+    <p>
+        Hints Used
+    </p>
+
+</div>
+
+<div>
+
+    <h3 id="win-rate">
+        0%
+    </h3>
+
+    <p>
+        Win Rate
+    </p>
+
+</div>
+
+<div>
+
+    <h3 id="average-time">
+        --
+    </h3>
+
+    <p>
+        Average Time
+    </p>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+
+
+<script src="minesweeper.js"></script>
+
+
+</body>
+
+</html>
